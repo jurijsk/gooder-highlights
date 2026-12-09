@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A page that changes while there are no highlights to find (someone typing into it) no longer has all its text indexed again on every change: the index is let go, and built again when it is asked for. On a big page that cost a frame or more per key.
+
 ## 0.2.0
 
 - `createHighlights` takes a function that finds the root, as well as the root itself: given one, the highlights follow the root when the page replaces it with a new element (a framework drawing the same text again), found again and painted there, with their records, palette, the highlight picked and listeners kept; `root` reads as the element found last.

@@ -264,9 +264,14 @@ export function createHighlights(rootOf: HighlightsRoot, options: HighlightsOpti
 			return span ? [{ id: r.id, color: r.color, span }] : [];
 		});
 
-	// The page changing: everything found again, once per frame however many changes came.
+	// The page changing: everything found again, once per frame however many changes came. With nothing to find, the text index is only let go, to be built again when it is
+	// asked for: a page someone types into changes on every key, and indexing all its text each time costs a big page a frame or more per key.
 	let pending = 0;
 	const schedule = (): void => {
+		if (!records.length) {
+			index = null;
+			return;
+		}
 		if (pending) {
 			return;
 		}
