@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - A page that changes while there are no highlights to find (someone typing into it) no longer has all its text indexed again on every change: the index is let go, and built again when it is asked for. On a big page that cost a frame or more per key.
 
